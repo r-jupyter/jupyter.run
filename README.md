@@ -1,4 +1,4 @@
-# jupyter.run
+# jupyter.run <img src="man/figures/logo.png" align="right" height="139" alt="" />
 
 An R package that makes code in outputs clickable in notebooks of the
 [xeus-r](https://github.com/jupyter-xeus/xeus-r) kernel. Examples are
