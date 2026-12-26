@@ -24,8 +24,6 @@ becomes an `x-r-run:` hyperlink. RStudio and Positron run such links in the
 console. In Jupyter, nothing handles them yet. jupyter.run would:
 
 - **Turn on cli's run links** when a frontend announces `r-jupyter.run`,
-  through
-  [jupyterlab-frontend-capabilities](https://github.com/r-jupyter/jupyterlab-frontend-capabilities),
   so that every package's `{.run}` links work, not only r-jupyter's.
 - **Know which links this session made.** Each link it writes carries a token
   for this session. A link from a saved or shared notebook has no token the
