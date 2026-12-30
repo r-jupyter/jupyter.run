@@ -68,8 +68,9 @@ cli::cli_inform("Run {.run usethis::use_git()}, or {.run [see where you are](get
 The output is the text that cli writes, and nothing else: it is saved without links
 or escape codes. Once the page reloads, there is no link until the cell runs again.
 
-jupyter.run does this with the option `cli.user_theme`, and keeps what you have
-there when it loads. To set it yourself, do it before you load jupyter.run.
+jupyter.run does this with the option `cli.theme`. Your own theme, in the option
+`cli.user_theme`, still applies. If it has a `transform` for `span.run`, there are
+no links in messages.
 
 ## License
 
