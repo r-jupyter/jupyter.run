@@ -13,6 +13,7 @@ clicks, and defines the protocol in its PROTOCOL.md.
 - `R/run_link.R`: `run_link()`, and how a link shows.
 - `R/links.R`: the links this session made, and their tokens.
 - `R/errors.R`: sends the tokens of the links in an error, before its panel shows.
+- `R/text.R`: sends the links of cli's messages, which a theme of cli sees.
 - `R/frontend.R`: the comm target, which says whether to run the code of a link.
 
 ## Build and check
@@ -35,7 +36,9 @@ checks it. Run R with `LANGUAGE=en`, so that messages are in English.
 - Making a link doesn't change the state of R's random numbers.
 - Without a frontend that announced `r-jupyter.run`, there is no link, only code:
   a browser doesn't know `x-r-run:` URLs.
-- cli's options are left alone: its links put escape codes in text outputs.
+- cli's links stay off: they put escape codes in text outputs. The only option of
+  cli that changes is `cli.user_theme`, which keeps what the user has there.
+- The text that cli writes is the same with or without jupyter.run.
 - It must load and work outside a kernel.
 - `R (>= 4.6.0)` in DESCRIPTION and the oldest R in
   `.github/workflows/R-CMD-check.yaml` change together.
