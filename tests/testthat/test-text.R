@@ -8,7 +8,7 @@ local_links <- function(env = parent.frame()) {
 }
 
 local_theme <- function(theme, env = parent.frame()) {
-  rlang::local_options(cli.user_theme = theme, .frame = env)
+  rlang::local_options(cli.theme = theme, .frame = env)
 }
 
 sent_links <- function(kernel) {
@@ -74,7 +74,7 @@ test_that("the text is cli's, and nothing is sent without a frontend", {
     kernel <- local_links()
     ours <- message()
     text_stop()
-    expect_null(getOption("cli.user_theme"))
+    expect_null(getOption("cli.theme"))
     expect_identical(message(), ours)
   }
 
@@ -90,29 +90,44 @@ test_that("a failure to send doesn't break the message", {
   expect_identical(written(cli::cli_text("{.run a::b()}")), "`a::b()`")
 })
 
-test_that("the user's theme stays", {
+test_that("the theme that is there stays", {
   user <- list(span.run = list(color = "red"), h1 = list(color = "blue"))
   local_theme(user)
   text_start()
-  theme <- getOption("cli.user_theme")
+  theme <- getOption("cli.theme")
   expect_identical(theme$h1, user$h1)
   expect_identical(theme$span.run$color, "red")
   expect_identical(theme$span.run$transform, text_transform)
   text_stop()
-  expect_identical(getOption("cli.user_theme"), user)
+  expect_identical(getOption("cli.theme"), user)
 
   mine <- list(span.run = list(transform = toupper))
   local_theme(mine)
   text_start()
   text_stop()
-  expect_identical(getOption("cli.user_theme"), mine)
+  expect_identical(getOption("cli.theme"), mine)
 })
 
 test_that("links work when cli has already written a message", {
-  rlang::local_options(cli.user_theme = NULL)
+  rlang::local_options(cli.theme = NULL)
   cli::stop_app()
   written(cli::cli_text("Before"))
   kernel <- local_links()
   written(cli::cli_text("{.run a::b()}"))
   expect_length(sent_links(kernel), 1L)
+})
+
+test_that("an app of cli with its own theme keeps it", {
+  # As xeus-r does to find the code in errors, for the links of their panels.
+  kernel <- local_links()
+  mark <- list(
+    span.run = list(transform = function(x) paste0("<run ", x, ">")),
+    span.code = list(transform = function(x) paste0("<code ", x, ">"))
+  )
+  format <- function() {
+    cli::start_app(theme = mark, .auto_close = TRUE)
+    cli::ansi_strip(cli::format_inline("{.run a::b()}"))
+  }
+  expect_identical(format(), "<run a::b()>")
+  expect_length(sent_links(kernel), 0L)
 })

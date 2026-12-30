@@ -7,9 +7,9 @@
 # change. It then makes a link of this text, in the outputs of the cell.
 
 text_start <- function() {
-  theme <- as.list(getOption("cli.user_theme"))
+  theme <- as.list(getOption("cli.theme"))
   style <- as.list(theme[["span.run"]])
-  # The user's comes first: there are no links then.
+  # Someone else's stays: there are no links then.
   if (is.null(style$transform)) {
     the$cli_transform <- cli::builtin_theme()[["span.run"]]$transform
     style$transform <- text_transform
@@ -19,15 +19,19 @@ text_start <- function() {
   invisible()
 }
 
+# The option `cli.theme` is the default theme: that of the user, in the option
+# `cli.user_theme`, comes over it, and an app of cli that has its own doesn't use
+# it. xeus-r has one to find the code in errors, which ours must not change.
+#
 # cli reads its theme once, when it writes its first message. Stopping its app
 # makes it read the new one, at the next message.
 text_theme <- function(theme) {
-  options(cli.user_theme = theme)
+  options(cli.theme = theme)
   cli::stop_app()
 }
 
 text_stop <- function() {
-  theme <- getOption("cli.user_theme")
+  theme <- getOption("cli.theme")
   if (identical(theme[["span.run"]]$transform, text_transform)) {
     theme[["span.run"]]$transform <- NULL
     if (!length(theme[["span.run"]])) {

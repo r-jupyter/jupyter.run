@@ -37,7 +37,8 @@ checks it. Run R with `LANGUAGE=en`, so that messages are in English.
 - Without a frontend that announced `r-jupyter.run`, there is no link, only code:
   a browser doesn't know `x-r-run:` URLs.
 - cli's links stay off: they put escape codes in text outputs. The only option of
-  cli that changes is `cli.user_theme`, which keeps what the user has there.
+  cli that changes is `cli.theme`, which keeps what is there. Not `cli.user_theme`:
+  it is the user's, and also changes how xeus-r reads the code in errors.
 - The text that cli writes is the same with or without jupyter.run.
 - It must load and work outside a kernel.
 - `R (>= 4.6.0)` in DESCRIPTION and the oldest R in
