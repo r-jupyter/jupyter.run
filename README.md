@@ -1,41 +1,54 @@
 # jupyter.run <img src="man/figures/logo.png" align="right" height="139" alt="" />
 
 An R package that makes code in outputs clickable in notebooks of the
-[xeus-r](https://github.com/jupyter-xeus/xeus-r) kernel. Examples are
-`jupyter_sitrep()` in the startup message of
-[`library(jupyter)`](https://github.com/r-jupyter/jupyter), and
-`rlang::last_trace()` in rlang's errors. A click runs the code.
+[xeus-r](https://github.com/jupyter-xeus/xeus-r) kernel. A click puts the code in
+a new cell, so that the notebook shows what ran, and keeps it.
 
 > [!NOTE]
-> This repository holds the anticipated design. There is no code yet. The
-> design and its open options are in
+> An experiment, discussed in
 > [r-jupyter/roadmap#16](https://github.com/r-jupyter/roadmap/issues/16).
 
-You need both:
+``` r
+library(jupyter.run)
+run_link("summary(cars)")
+run_link("rlang::last_trace()", text = "Where did it fail?")
+```
 
-- **jupyter.run**, this R package, where the kernel runs;
+- **A link that this R session made runs** when it is clicked.
+- **Any other link only inserts the cell**, such as one in a notebook that was
+  saved, or that someone else shared: read the code, then run it yourself.
+
+Each link carries a token that only this session knows, so there is no list of
+safe functions to keep, and nothing to answer before the code runs.
+
+## Install
+
+Neither part is released yet. You need both:
+
+- **jupyter.run**, this R package, where the kernel runs:
+
+  ``` r
+  pak::pak("r-jupyter/jupyter.run")
+  ```
+
 - [**jupyterlab-r-run**](https://github.com/r-jupyter/jupyterlab-r-run), the
   JupyterLab extension that handles the clicks.
 
-## Anticipated design
+Without the extension, code shows as code, without a link.
 
-R already has a convention for clickable code: cli's `{.run}` markup, which
-becomes an `x-r-run:` hyperlink. RStudio and Positron run such links in the
-console. In Jupyter, nothing handles them yet. jupyter.run would:
+## In other packages
 
-- **Turn on cli's run links** when a frontend announces `r-jupyter.run`,
-  so that every package's `{.run}` links work, not only r-jupyter's.
-- **Know which links this session made.** Each link it writes carries a token
-  for this session. A link from a saved or shared notebook has no token the
-  session knows.
-- **Parse the code a click sends back** with R, rather than with a pattern.
-- **Declare itself** as a feature of
-  [`jupyter`](https://github.com/r-jupyter/jupyter), with the
-  `Config/jupyter/*` fields, so that `jupyter_sitrep()` reports it.
+`as.character()` gives the HTML of a link, for the HTML of your own outputs:
 
-What a click may run, and how trust is asked and remembered, are still open:
-see the options in
-[r-jupyter/roadmap#16](https://github.com/r-jupyter/roadmap/issues/16).
+``` r
+paste0("<p>See ", as.character(run_link("jupyter::jupyter_sitrep()")), ".</p>")
+```
+
+## cli's links
+
+cli's `{.run}` markup becomes a link in RStudio and Positron, in text. jupyter.run
+doesn't turn these on: JupyterLab doesn't read the escape codes that they are made
+of, and they would stay in saved notebooks, as stray characters.
 
 ## License
 

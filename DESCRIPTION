@@ -1,0 +1,35 @@
+Package: jupyter.run
+Title: Clickable Code in 'Jupyter' Outputs
+Version: 0.0.0.9000
+Authors@R: c(
+    person("Romain", "François", email = "romain@tada.science",
+        role = c("aut", "cre")),
+    person("tada.science", role = "cph")
+  )
+Description: Write links that run R code in the outputs of 'Jupyter'
+    notebooks run by the 'xeus-r' kernel. In frontends with the
+    'jupyterlab-r-run' extension, a click puts the code in a new cell, and
+    runs it if the link was made by the current R session. Links of saved or
+    shared notebooks only insert the cell.
+License: MIT + file LICENSE
+URL: https://github.com/r-jupyter/jupyter.run
+BugReports: https://github.com/r-jupyter/jupyter.run/issues
+Encoding: UTF-8
+Depends:
+    R (>= 4.6.0)
+Imports:
+    cli,
+    hera (>= 1.0.0),
+    rlang
+Suggests:
+    jsonlite,
+    testthat (>= 3.0.0)
+Remotes:
+    r-jupyter/hera
+Config/testthat/edition: 3
+Config/jupyter/feature: Clickable code
+Config/jupyter/capability: r-jupyter.run
+Config/jupyter/protocols: 1
+Config/jupyter/extension: jupyterlab-r-run
+Roxygen: list(markdown = TRUE)
+Config/roxygen2/version: 8.1.2
