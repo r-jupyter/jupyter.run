@@ -54,13 +54,15 @@ error_codes <- function(data) {
     },
     logical(1)
   )
-  codes <- unique(vapply(spans[is_run], `[[`, "", "text"))
-  codes[vapply(codes, is_call_code, logical(1))]
+  codes <- lapply(spans[is_run], function(span) {
+    span[["code"]] %||% if (is_call_code(span$text)) span$text
+  })
+  as.character(unique(unlist(codes)))
 }
 
 # Whether a text is the call of a named function, as fun() or pkg::fun(). For
-# `{.run [text](code)}`, the kernel's data only has the text, which is not
-# the code to run.
+# `{.run [text](code)}`, the data of xeus-r 1.1.0 and earlier only has the text,
+# which is not the code to run. Later, the code is there too.
 is_call_code <- function(text) {
   parsed <- tryCatch(
     parse(text = text, keep.source = FALSE),
