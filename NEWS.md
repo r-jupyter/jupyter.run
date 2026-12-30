@@ -6,3 +6,6 @@
 
 * The code in errors, from cli's `{.run pkg::fun()}` markup, is a link in the
   panels of jupyterlab-r-errors. It runs if the error is of this R session.
+
+* The code in cli's messages, from the same markup, is a link in text outputs.
+  The text itself doesn't change.

@@ -57,11 +57,19 @@ kernel only gives the text.
 paste0("<p>See ", as.character(run_link("jupyter::jupyter_sitrep()")), ".</p>")
 ```
 
-## cli's links
+## In messages
 
-cli's `{.run}` markup becomes a link in RStudio and Positron, in text. jupyter.run
-doesn't turn these on: JupyterLab doesn't read the escape codes that they are made
-of, and they would stay in saved notebooks, as stray characters.
+The code that a message of cli says to run is a link too, in any package:
+
+``` r
+cli::cli_inform("Run {.run usethis::use_git()}, or {.run [see where you are](getwd())}.")
+```
+
+The output is the text that cli writes, and nothing else: it is saved without links
+or escape codes. Once the page reloads, there is no link until the cell runs again.
+
+jupyter.run does this with the option `cli.user_theme`, and keeps what you have
+there when it loads. To set it yourself, do it before you load jupyter.run.
 
 ## License
 

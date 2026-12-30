@@ -27,12 +27,7 @@ errors_on_uncaught <- function(cnd) {
   }
   codes <- error_codes(hera::error_data(cnd))
   if (length(codes)) {
-    links <- lapply(codes, function(code) {
-      list(code = code, token = link_token(code))
-    })
-    comm <- hera::comm_new(run_target, description = "links")
-    comm$open(data = list(version = run_protocol_version, links = links))
-    comm$close()
+    send_links(codes)
   }
   invisible()
 }

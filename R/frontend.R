@@ -48,3 +48,20 @@ frontend_speaks <- function() {
     error = function(cnd) FALSE
   )
 }
+
+# Gives the frontend the tokens of links in the outputs of the cell that runs.
+# With `text`, the outputs don't have the links: the frontend makes them, of this
+# text.
+send_links <- function(codes, text = NULL) {
+  links <- lapply(seq_along(codes), function(i) {
+    link <- list(code = codes[[i]], token = link_token(codes[[i]]))
+    if (!is.null(text)) {
+      link$text <- text[[i]]
+    }
+    link
+  })
+  comm <- hera::comm_new(run_target, description = "links")
+  comm$open(data = list(version = run_protocol_version, links = links))
+  comm$close()
+  invisible()
+}
