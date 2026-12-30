@@ -46,7 +46,8 @@ cli::cli_abort(c("No project here.", i = "Run {.run usethis::create_project()}."
 ```
 
 It works for code that calls a function, once jupyter.run is loaded. With
-`{.run [text](code)}`, the kernel doesn't give the code: there is no link.
+`{.run [text](code)}`, the link needs a xeus-r later than 1.1.0: until then, the
+kernel only gives the text.
 
 ## In other packages
 

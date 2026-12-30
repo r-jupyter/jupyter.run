@@ -23,6 +23,15 @@ test_that("the code to run is found in messages and bullets, once", {
   expect_length(error_codes(list(conditions = list())), 0L)
 })
 
+test_that("the code of a link with a text is its code, not its text", {
+  link <- c(span("Create f()", "run"), code = "pkg::create('a')")
+  call <- c(span("f()", "run"), code = "pkg::f()")
+  expect_identical(
+    error_codes(error_with(link, call)),
+    c("a::b()", "pkg::create('a')", "pkg::f()")
+  )
+})
+
 test_that("only calls of functions are code to run", {
   for (code in c("f()", "pkg::f(1, 'a')", "pkg:::f()", ".f()")) {
     expect_true(is_call_code(code))
