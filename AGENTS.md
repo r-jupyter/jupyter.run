@@ -12,6 +12,7 @@ clicks, and defines the protocol in its PROTOCOL.md.
 
 - `R/run_link.R`: `run_link()`, and how a link shows.
 - `R/links.R`: the links this session made, and their tokens.
+- `R/errors.R`: sends the tokens of the links in an error, before its panel shows.
 - `R/frontend.R`: the comm target, which says whether to run the code of a link.
 
 ## Build and check

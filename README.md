@@ -36,6 +36,18 @@ Neither part is released yet. You need both:
 
 Without the extension, code shows as code, without a link.
 
+## In errors
+
+With [jupyterlab-r-errors](https://github.com/r-jupyter/jupyterlab-r-errors), the
+code that an error says to run is a link in its panel:
+
+``` r
+cli::cli_abort(c("No project here.", i = "Run {.run usethis::create_project()}."))
+```
+
+It works for code that calls a function, once jupyter.run is loaded. With
+`{.run [text](code)}`, the kernel doesn't give the code: there is no link.
+
 ## In other packages
 
 `as.character()` gives the HTML of a link, for the HTML of your own outputs:
