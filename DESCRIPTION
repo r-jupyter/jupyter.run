@@ -20,7 +20,8 @@ Depends:
 Imports:
     cli,
     hera (>= 1.0.0),
-    rlang
+    rlang,
+    utils
 Suggests:
     jsonlite,
     testthat (>= 3.0.0)
