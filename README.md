@@ -17,18 +17,30 @@ run_link("rlang::last_trace()", text = "Where did it fail?")
 Each link carries a token that only this session knows, so there is no list of
 safe functions to keep, and nothing to answer before the code runs.
 
-## Install
+## Installation
 
-Neither part is released yet. You need both:
+jupyter.run is on conda-forge, as `r-jupyter.run`, and so is the JupyterLab
+extension that handles the clicks,
+[jupyterlab-r-run](https://github.com/r-jupyter/jupyterlab-r-run). With
+[Pixi](https://pixi.sh), in a project that uses conda-forge:
 
-- **jupyter.run**, this R package, where the kernel runs:
+```bash
+pixi add xeus-r jupyterlab r-jupyter.run jupyterlab-r-run
+```
 
-  ``` r
-  pak::pak("r-jupyter/jupyter.run")
-  ```
+or with conda:
 
-- [**jupyterlab-r-run**](https://github.com/r-jupyter/jupyterlab-r-run), the
-  JupyterLab extension that handles the clicks.
+```bash
+conda install -c conda-forge xeus-r jupyterlab r-jupyter.run jupyterlab-r-run
+```
+
+For the development version, from R:
+
+``` r
+pak::pak("r-jupyter/jupyter.run")
+```
+
+It needs xeus-r 1.0.0 and hera 1.0.0, or later.
 
 Without the extension, code shows as code, without a link.
 
