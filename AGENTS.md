@@ -43,3 +43,13 @@ checks it. Run R with `LANGUAGE=en`, so that messages are in English.
 - It must load and work outside a kernel.
 - `R (>= 4.6.0)` in DESCRIPTION and the oldest R in
   `.github/workflows/R-CMD-check.yaml` change together.
+
+## The website
+
+https://paon.science/jupyter.run/, built by pkgdown with the r-jupyter template,
+[jupyter.pkgdown](https://github.com/r-jupyter/jupyter.pkgdown), and published by the
+pkgdown workflow from main. `_pkgdown.yml` holds only what is this package's own: its
+URL, reference sections and articles.
+
+The figures of `vignettes/articles/links.Rmd` are of JupyterLab, in light and dark, at
+twice the pixel density, with no cell active in view.

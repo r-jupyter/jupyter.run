@@ -1,0 +1,124 @@
+---
+title: "Links that run code"
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", eval = FALSE)
+
+figure <- function(name, alt) {
+  jupyter.pkgdown::jupyterlab_screenshot(
+    paste0("figures/", name, "-light.png"),
+    dark = paste0("figures/", name, "-dark.png"),
+    alt = alt
+  )
+}
+```
+
+R packages often say what to run next: in an error, in a message, in a report. With
+jupyter.run, you click on that code, rather than copy it. It runs in a new cell, so
+that the notebook shows what ran, and keeps it.
+
+## Turn it on
+
+In the first cell of the notebook:
+
+```{r}
+library(jupyter.run)
+```
+
+or, with the [jupyter](https://paon.science/jupyter/) package:
+
+```{r}
+jupyter::setup("run")
+```
+
+The clicks need the JupyterLab extension
+[jupyterlab-r-run](https://github.com/r-jupyter/jupyterlab-r-run). Without it, code
+shows as code, without a link.
+
+## In messages
+
+The code that a message says to run, with the `{.run}` markup of
+[cli](https://cli.r-lib.org), is a link. It works for any package that writes its
+messages with cli, without a change:
+
+```{r, echo = FALSE, eval = TRUE}
+figure(
+  "message",
+  "A cell whose message has two links, nrow(cars) and see the first ones. Below it, a new cell with nrow(cars), and its result, 50, after a click on the first link"
+)
+```
+
+The output itself is only text, and it is saved without links. Once the page
+reloads, there are none until the cell runs again.
+
+## In errors
+
+It is the same markup in an error, and the link is in its panel:
+
+```{r, echo = FALSE, eval = TRUE}
+figure(
+  "error",
+  "A cell that calls open_project(\"analysis\"), and its error as a panel. The code that it says to run, base::getwd(), is a link"
+)
+```
+
+Panels come from
+[jupyterlab-r-errors](https://github.com/r-jupyter/jupyterlab-r-errors), which has
+links from version 0.2.0. The code must be a call, as in `{.run pkg::fun()}`. With a
+text of its own, `{.run [text](pkg::fun())}`, the link needs a later version of xeus-r
+than 1.1.0: until then, the panel shows the text only.
+
+## Your own links
+
+`run_link()` makes a link, with the code or a text of your choice:
+
+```{r}
+run_link("summary(cars)", text = "Summarise the cars")
+```
+
+```{r, echo = FALSE, eval = TRUE}
+figure(
+  "link",
+  "A cell that calls run_link(), and the link that it shows, Summarise the cars. Below it, a new cell with summary(cars) and its result, after a click"
+)
+```
+
+Put one in the HTML of your own outputs with `as.character()`:
+
+```{r}
+paste0("<p>See ", as.character(run_link("sessionInfo()")), ".</p>")
+```
+
+## What a click can run
+
+A notebook can come from someone else, and so can its links. So a click does one of
+two things, and the link says which when the pointer is on it:
+
+- **It runs the code**, if this R session made the link.
+- **It only inserts the cell** otherwise, as in a notebook that was saved, or after
+  R restarted. Read the code, then run it yourself.
+
+Each link carries a token that only the session that made it knows. There is no list
+of safe functions: what matters is where the link comes from.
+
+## When there is no link
+
+- **The extension is missing.** `jupyter::jupyter_sitrep()` says what works in this
+  notebook.
+- **jupyter.run was loaded after the message or the error.** Run the cell again.
+- **The package doesn't use cli's `{.run}`.** Code in quotes or backticks stays text.
+- **The `cli.user_theme` option has a `transform` for `span.run`.** It comes before
+  the links of messages.
+
+## How the two sides meet
+
+| Feature | Clickable code |
+| --- | --- |
+| R side | jupyter.run, with xeus-r and hera 1.0.0 or later |
+| JupyterLab extension | [jupyterlab-r-run](https://github.com/r-jupyter/jupyterlab-r-run) |
+| Capability | `r-jupyter.run` |
+| Protocols | 1 |
+
+The [protocol](https://github.com/r-jupyter/jupyterlab-r-run/blob/main/PROTOCOL.md)
+doesn't depend on R: any kernel can speak it.

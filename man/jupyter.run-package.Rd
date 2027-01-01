@@ -13,6 +13,7 @@ Write links that run R code in the outputs of 'Jupyter' notebooks run by the 'xe
 \seealso{
 Useful links:
 \itemize{
+  \item \url{https://paon.science/jupyter.run/}
   \item \url{https://github.com/r-jupyter/jupyter.run}
   \item Report bugs at \url{https://github.com/r-jupyter/jupyter.run/issues}
 }
