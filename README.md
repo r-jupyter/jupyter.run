@@ -4,10 +4,6 @@ An R package that makes code in outputs clickable in notebooks of the
 [xeus-r](https://github.com/jupyter-xeus/xeus-r) kernel. A click puts the code in
 a new cell, so that the notebook shows what ran, and keeps it.
 
-> [!NOTE]
-> An experiment, discussed in
-> [r-jupyter/roadmap#16](https://github.com/r-jupyter/roadmap/issues/16).
-
 ``` r
 library(jupyter.run)
 run_link("summary(cars)")
