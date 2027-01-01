@@ -38,8 +38,8 @@ Without the extension, code shows as code, without a link.
 
 ## In errors
 
-With [jupyterlab-r-errors](https://github.com/r-jupyter/jupyterlab-r-errors), the
-code that an error says to run is a link in its panel:
+With [jupyterlab-r-errors](https://github.com/r-jupyter/jupyterlab-r-errors) 0.2.0 or
+later, the code that an error says to run is a link in its panel:
 
 ``` r
 cli::cli_abort(c("No project here.", i = "Run {.run usethis::create_project()}."))
@@ -71,6 +71,9 @@ or escape codes. Once the page reloads, there is no link until the cell runs aga
 jupyter.run does this with the option `cli.theme`. Your own theme, in the option
 `cli.user_theme`, still applies. If it has a `transform` for `span.run`, there are
 no links in messages.
+
+The article [Links that run
+code](https://paon.science/jupyter.run/articles/links.html) shows all of them.
 
 ## License
 
