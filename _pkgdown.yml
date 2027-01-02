@@ -12,6 +12,11 @@ reference:
     contents:
       - run_link
 
+news:
+  releases:
+    - text: "Version 0.1.0"
+      href: https://paon.science/blog/posts/2027-01-02-jupyter-run-0.1.0/
+
 articles:
   - title: Articles
     navbar: ~
